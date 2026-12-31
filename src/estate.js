@@ -198,13 +198,15 @@ export function makeEstate(world, { json, page, link, list, num, notFound, denie
   }
   // The same for a company of real size, where a message is in both mailboxes.
   const bag = V && makeMailbag(world), about = new Map();
+  // Somebody who is spoken of, and is neither of the two who write.
+  const third = (label, pair, key) => { const two = pair.map((n) => staff(label, n).name); for (let i = 0; ; i++) { const p = person(label, 'cc', ...key, ...(i ? [i] : [])); if (i > 8 || !two.includes(p.name)) return p; } };
   function affairOf(label, t) {
     const key = [label, 'talk', ...t.key], id = key.join(' ');
     let a = about.get(id);
     if (!a) {
       if (about.size >= 10000) about.clear();
       const topic = pick(TOPICS, ...key), tongue = V.between(label, t.pair);
-      about.set(id, a = { key, topic, tongue, affair: pick((tongue?.AFFAIRS ?? AFFAIRS)[topic.key], 'affair', ...key), who: person(label, 'cc', ...key), sys: world.system(label, ...key), town: tongue ? pick(tongue.towns, 'city', label, ...key) : world.city(label, ...key) });
+      about.set(id, a = { key, topic, tongue, affair: pick((tongue?.AFFAIRS ?? AFFAIRS)[topic.key], 'affair', ...key), who: tongue ? third(label, t.pair, key) : person(label, 'cc', ...key), sys: world.system(label, ...key), town: tongue ? pick(tongue.towns, 'city', label, ...key) : world.city(label, ...key) });
     }
     return a;
   }

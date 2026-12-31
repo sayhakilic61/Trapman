@@ -97,7 +97,7 @@ export function makeVariety(world, tokens, company) {
     }
     while (r.list.length < n) {
       const k = r.list.length + 1, j = joint(u), place = company.place(u), [given, family] = namesOf(local(u, k)), first = given('staff', u, k); let last = family('staff', u, k);
-      if (int(40, 'two names', u, k) === 0) { const more = family('second', u, k); if (more !== last) last += `-${more}`; }
+      if (!local(u, k) && int(40, 'two names', u, k) === 0) { const more = family('second', u, k); if (more !== last) last += `-${more}`; }
       const [a, b] = [first, last].map((x) => plain(x).toLowerCase()), times = (r.used.get(`${a} ${b}`) ?? 0) + 1, no = times > 1 ? times : '';
       r.used.set(`${a} ${b}`, times); listed++;
       r.list.push({ name: `${first} ${last}`, login: `${a}${j}${b}${no}`, email: `${a}.${b}${no}@${place ? `${place}.` : ''}${base}`, team: teamOf(int(PEOPLE, 'team', u, k)) });

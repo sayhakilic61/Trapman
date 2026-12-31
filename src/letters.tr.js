@@ -69,13 +69,13 @@ Bu sabah geldi, eksiksiz.
 Banka saatini değiştirdi
 Banka son işlem saatini öne almış. {sys} üçten sonra ne gönderirse ertesi güne kalıyor.
 Ne zamandan beri? {town} ofisinden iki müşteri parasını sordu bile.
-Ayın birinden beri. Yazı izindeyken {who} adına gelmiş.
+Ayın birinden beri. Yazı {who} adına gelmiş, o sırada izindeymiş.
 Çalışma saatini değiştirene kadar bankadan istisna istedim. Perşembeye kadar dönecekler.
 Olmaz dediler. Artık iki buçukta değil birde başlatıyoruz.
 
 Tedarikçinin yeni hesap numarası
 {town} ofisindeki bir tedarikçi son faturaya yeni bir hesap numarası yazmış. Gerçek mi acaba?
-Biri onları aramadan hiçbir şey değiştirmeyin. Faturadaki numarayı değil, {sys} kaydındaki numarayı arayın.
+Biri onları aramadan hiçbir şey değiştirmeyin. Faturadaki telefonu değil, {sys} kaydındaki telefonu arayın.
 Aradık, {who} konuştu. Gerçekten banka değiştirmişler.
 O zaman yazılı olarak da isteyelim, sonra iki kişi birlikte gireriz.
 Yazı geldi. Yarın onda girelim mi?
@@ -104,7 +104,7 @@ Artık doğru. Yanına baktığım günün tarihini de yazdım.
 
 Cüzdan limiti
 Sıcak cüzdanın limiti kampanya için yükseltilmiş ve geri alınmamış. {sys} hâlâ yüksek limiti gösteriyor.
-Kampanya ekimde bitti. Böyle kalmasını kim istedi?
+Kampanya çoktan bitti. Böyle kalmasını kim istedi?
 İadeler yüzünden çeyrek sonuna kadar kalsın istiyorlar, {who} söyledi.
 Bunu tarihiyle birlikte yazılı görmek isterim.
 Yazısı klasörde. Limit ayın birinde düşüyor.
@@ -220,8 +220,8 @@ Plan tamam öyleyse. Her zamanki klasörde.
 Çay makinesi
 {town} ofisinin ikinci katındaki çay makinesi yine bozuldu. Tamirci yarın geliyor.
 Yine mi? Yazdan beri bu üçüncü.
-Bu sefer yanında götürdü. O zamana kadar çay {who} tarafında demleniyor.
-Orada da bardak kalmamış. Nereden alıyoruz?
+Bu sefer yanında götürdü. O zamana kadar çayı {who} demliyor.
+Bardak da kalmamış. Nereden alıyoruz?
 Merdivenin yanındaki dolaptan. Yeni makine de sipariş edildi.
 `),
 };
