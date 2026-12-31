@@ -37,6 +37,8 @@ test('a letter is in one language from the greeting to the end', () => {
   for (const m of tr) { assert.ok(TURKISH.bye.some((b) => m.body.includes(`\n${b}\n`)), m.body); assert.ok(!/\b(the|and|with|token|message|January|December|November)\b/.test(m.body.split('\n\n').slice(0, -1).join(' ')) && !m.subject.startsWith('Re: '), m.body); }
   for (const m of en) assert.ok(!TURKISH.bye.some((b) => m.body.includes(`\n${b}\n`)) && !m.subject.startsWith(TURKISH.reply), m.body);
   for (const m of mails) assert.ok(!/undefined|\{\w+\}/.test(m.body), m.body);
+  // Nobody writes about himself as if about somebody else.
+  for (const m of tr) { const parts = m.body.trim().split('\n\n'), name = parts.at(-1).split('\n').at(-2); assert.ok(!parts.slice(1, -1).join(' ').includes(name), m.body); }
   // An answer has the language of the letter before it.
   for (const m of mails.filter((x) => x.thread)) assert.equal(isTurkish(ask(box, m.thread)), isTurkish(m));
 });
